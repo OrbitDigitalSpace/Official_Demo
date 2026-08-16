@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Contact Orbit Digital Space — Let's build something beyond limits."
+    >
+
+    <title>Contact — Orbit Digital Space</title>
+
+    <!-- GOOGLE FONTS -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- PAGE CSS -->
+
+    <link
+        rel="stylesheet"
+        href="css/contact.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SPACE BACKGROUND
+====================================================== -->
+
+<div class="space-background">
+
+    <video
+        id="spaceVideo"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+    >
+
+        <source
+            src="assets/space.mp4"
+            type="video/mp4"
+        >
+
+    </video>
+
+</div>
+
+
+<div class="space-overlay"></div>
+
+<canvas id="spaceCanvas"></canvas>
+
+<div class="cursor-glow"></div>
+
+
+
+<!-- =====================================================
+     HEADER
+====================================================== -->
+
+<header class="header">
+
+
+    <!-- BRAND -->
+
+    <a
+        href="index.html"
+        class="brand"
+        aria-label="Orbit Digital Space"
+    >
+
+        <div class="brand-symbol">
+
+            <span class="brand-ring"></span>
+
+            <span class="brand-letter">
+                O
+            </span>
+
+            <span class="brand-star">
+                ✦
+            </span>
+
+        </div>
+
+
+        <div class="brand-text">
+
+            <strong>
+                ORBIT
+            </strong>
+
+            <small>
+                DIGITAL SPACE
+            </small>
+
+        </div>
+
+    </a>
+
+
+
+    <!-- DESKTOP NAVIGATION -->
+
+    <nav class="desktop-nav">
+
+        <a href="index.html">
+            HOME
+        </a>
+
+        <a href="work.html">
+            WORK
+        </a>
+
+        <a href="process.html">
+            PROCESS
+        </a>
+
+        <a href="pricing.html">
+            PRICING
+        </a>
+
+        <a
+            href="contact.html"
+            class="active"
+        >
+            CONTACT
+        </a>
+
+    </nav>
+
+
+
+    <!-- MOBILE MENU BUTTON -->
+
+    <button
+        class="menu-button"
+        id="menuButton"
+        aria-label="Open navigation"
+    >
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+</header>
+
+
+
+<!-- =====================================================
+     MOBILE MENU
+====================================================== -->
+
+<div
+    class="menu"
+    id="menu"
+>
+
+
+    <div class="menu-top">
+
+        <span>
+            ORBIT / NAVIGATION
+        </span>
+
+        <button
+            id="menuClose"
+            class="menu-close"
+        >
+
+            CLOSE ×
+
+        </button>
+
+    </div>
+
+
+
+    <div class="menu-links">
+
+
+        <a href="index.html">
+
+            <span>01</span>
+
+            HOME
+
+            <b>↗</b>
+
+        </a>
+
+
+          
+        <a href="about.html">
+            ABOUT
+        </a>
+
+
+        <a href="work.html">
+
+            <span>02</span>
+
+            WORK
+
+            <b>↗</b>
+
+        </a>
+
+
+        <a href="process.html">
+
+            <span>03</span>
+
+            PROCESS
+
+            <b>↗</b>
+
+        </a>
+
+
+        <a href="pricing.html">
+
+            <span>04</span>
+
+            PRICING
+
+            <b>↗</b>
+
+        </a>
+
+
+        <a
+            href="contact.html"
+            class="active"
+        >
+
+            <span>05</span>
+
+            CONTACT
+
+            <b>↗</b>
+
+        </a>
+
+    </div>
+
+
+
+    <div class="menu-bottom">
+
+        <span>
+            BUILD BEYOND LIMITS.
+        </span>
+
+        <span>
+            INDIA ✦ 2026
+        </span>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     CONTACT PAGE
+====================================================== -->
+
+<main class="contact-page">
+
+
+    <section class="contact-hero">
+
+
+        <div class="section-tag">
+
+            05 / CONTACT
+
+        </div>
+
+
+
+        <div class="contact-heading">
+
+            <h1>
+
+                LET'S BUILD
+
+                <span>
+                    SOMETHING.
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                Have an idea, website, app or game
+                in mind? Let's turn it into something
+                worth exploring.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- ORBIT ELEMENT -->
+
+        <div class="contact-orbit">
+
+            <div class="orbit-ring ring-one"></div>
+
+            <div class="orbit-ring ring-two"></div>
+
+            <div class="orbit-core">
+
+                O
+
+            </div>
+
+            <span class="orbit-star">
+                ✦
+            </span>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         CONTACT OPTIONS
+    ================================================== -->
+
+    <section class="contact-options">
+
+
+        <a
+            href="mailto:YOURGMAIL@gmail.com"
+            class="contact-card"
+        >
+
+            <span class="card-number">
+                01
+            </span>
+
+            <div class="card-content">
+
+                <small>
+                    EMAIL
+                </small>
+
+                <h2>
+                    YOURGMAIL@gmail.com
+                </h2>
+
+                <p>
+                    Start a conversation
+                </p>
+
+            </div>
+
+            <span class="card-arrow">
+                ↗
+            </span>
+
+        </a>
+
+
+
+        <a
+            href="tel:+919000000000"
+            class="contact-card"
+        >
+
+            <span class="card-number">
+                02
+            </span>
+
+            <div class="card-content">
+
+                <small>
+                    PHONE
+                </small>
+
+                <h2>
+                    +91 90000 00000
+                </h2>
+
+                <p>
+                    Let's talk about your idea
+                </p>
+
+            </div>
+
+            <span class="card-arrow">
+                ↗
+            </span>
+
+        </a>
+
+
+
+        <a
+            href="https://wa.me/919000000000"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-card"
+        >
+
+            <span class="card-number">
+                03
+            </span>
+
+            <div class="card-content">
+
+                <small>
+                    WHATSAPP
+                </small>
+
+                <h2>
+                    CHAT WITH US
+                </h2>
+
+                <p>
+                    Quick conversations & project ideas
+                </p>
+
+            </div>
+
+            <span class="card-arrow">
+                ↗
+            </span>
+
+        </a>
+
+
+
+        <a
+            href="https://instagram.com/YOURUSERNAME"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-card"
+        >
+
+            <span class="card-number">
+                04
+            </span>
+
+            <div class="card-content">
+
+                <small>
+                    INSTAGRAM
+                </small>
+
+                <h2>
+                    @YOURUSERNAME
+                </h2>
+
+                <p>
+                    Follow the journey
+                </p>
+
+            </div>
+
+            <span class="card-arrow">
+                ↗
+            </span>
+
+        </a>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         FINAL CTA
+    ================================================== -->
+
+    <section class="contact-final">
+
+
+        <span class="section-tag">
+            READY WHEN YOU ARE
+        </span>
+
+
+        <h2>
+
+            HAVE AN
+
+            <span>
+                IDEA?
+            </span>
+
+        </h2>
+
+
+        <p>
+            Don't wait for the perfect moment.
+            Let's start building.
+        </p>
+
+
+        <a
+            href="mailto:YOURGMAIL@gmail.com"
+            class="main-button"
+        >
+
+            START A PROJECT
+
+            <span>
+                ↗
+            </span>
+
+        </a>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+====================================================== -->
+
+<footer class="footer">
+
+
+    <div class="footer-brand">
+
+        <strong>
+            ORBIT
+        </strong>
+
+        <small>
+            DIGITAL SPACE
+        </small>
+
+    </div>
+
+
+    <span>
+        © 2026 ORBIT DIGITAL SPACE
+    </span>
+
+
+    <span>
+        BUILD BEYOND LIMITS. ✦
+    </span>
+
+
+</footer>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
+
+<script src="js/contact.js"></script>
+
+</body>
+
+</html>

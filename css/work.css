@@ -1,0 +1,2127 @@
+/* =========================================================
+   ORBIT DIGITAL SPACE
+   WORK PAGE
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    background: #050505;
+    color: #ffffff;
+    font-family: "Inter", sans-serif;
+    overflow-x: hidden;
+}
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+button {
+    font: inherit;
+}
+
+
+
+/* =========================================================
+   SPACE BACKGROUND
+========================================================= */
+
+.space-background {
+    position: fixed;
+    inset: 0;
+    z-index: -5;
+    overflow: hidden;
+    background: #050505;
+}
+
+
+.space-background video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .32;
+    filter: saturate(.8) contrast(1.15);
+}
+
+
+#starCanvas {
+    position: fixed;
+    inset: 0;
+    z-index: -4;
+    pointer-events: none;
+}
+
+
+.nebula {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 75% 20%,
+            rgba(255, 100, 0, .13),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 15% 70%,
+            rgba(255, 60, 0, .07),
+            transparent 30%
+        );
+}
+
+
+.vignette {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle,
+            transparent 35%,
+            rgba(0, 0, 0, .72) 100%
+        );
+}
+
+
+.cursor-glow {
+    position: fixed;
+
+    width: 260px;
+    height: 260px;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 101, 0, .11),
+            transparent 68%
+        );
+
+    transform: translate(-50%, -50%);
+
+    z-index: 0;
+}
+
+
+
+/* =========================================================
+   LOADER
+========================================================= */
+
+.loader {
+    position: fixed;
+    inset: 0;
+
+    background: #050505;
+
+    z-index: 9999;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    transition:
+        opacity .8s ease,
+        visibility .8s ease;
+}
+
+
+.loader.loaded {
+    opacity: 0;
+    visibility: hidden;
+}
+
+
+.loader-orbit {
+    width: 80px;
+    height: 80px;
+
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    color: #ff6500;
+}
+
+
+.loader-orbit strong {
+    font-family: "Space Grotesk";
+    font-size: 32px;
+}
+
+
+.loader-ring {
+    position: absolute;
+    inset: 5px;
+
+    border: 1px solid rgba(255, 101, 0, .8);
+
+    border-radius: 50%;
+
+    transform: rotate(-25deg) scaleY(.35);
+
+    animation: loaderOrbit 1.5s linear infinite;
+}
+
+
+.loader-dot {
+    position: absolute;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #ff6500;
+
+    box-shadow: 0 0 20px #ff6500;
+
+    top: 3px;
+}
+
+
+.loader-name {
+    margin-top: 20px;
+
+    font-family: "Space Grotesk";
+
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: .18em;
+}
+
+
+.loader-sub {
+    margin-top: 4px;
+
+    font-size: 9px;
+    letter-spacing: .3em;
+
+    opacity: .5;
+}
+
+
+.loader-line {
+    width: 160px;
+    height: 1px;
+
+    background: rgba(255,255,255,.1);
+
+    margin-top: 25px;
+
+    overflow: hidden;
+}
+
+
+.loader-line span {
+    display: block;
+
+    width: 40%;
+    height: 100%;
+
+    background: #ff6500;
+
+    animation: loading 1.3s ease infinite;
+}
+
+
+@keyframes loading {
+
+    0% {
+        transform: translateX(-150%);
+    }
+
+    100% {
+        transform: translateX(400%);
+    }
+
+}
+
+
+@keyframes loaderOrbit {
+
+    to {
+        transform:
+            rotate(335deg)
+            scaleY(.35);
+    }
+
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.header {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    padding: 28px 5vw;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    z-index: 100;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   ORBIT BRAND
+========================================================= */
+
+.brand {
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    text-decoration: none;
+
+    color: white;
+}
+
+
+.brand-symbol {
+    position: relative;
+
+    width: 45px;
+    height: 45px;
+
+    display: grid;
+    place-items: center;
+}
+
+
+.brand-letter {
+    font-family: "Space Grotesk";
+
+    font-size: 24px;
+
+    font-weight: 700;
+
+    color: #ff6500;
+
+    z-index: 2;
+}
+
+
+.brand-ring {
+    position: absolute;
+
+    width: 48px;
+    height: 17px;
+
+    border: 1px solid #ff6500;
+
+    border-radius: 50%;
+
+    transform: rotate(-25deg);
+}
+
+
+.brand-star {
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    color: #ff6500;
+
+    font-size: 10px;
+}
+
+
+.brand-text {
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+.brand-text strong {
+    font-family: "Space Grotesk";
+
+    font-size: 16px;
+
+    letter-spacing: .12em;
+}
+
+
+.brand-text small {
+    font-size: 7px;
+
+    letter-spacing: .22em;
+
+    opacity: .55;
+}
+
+
+/* =========================================================
+   DESKTOP NAVIGATION
+========================================================= */
+
+.desktop-nav {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 38px;
+
+}
+
+
+.desktop-nav a {
+
+    position: relative;
+
+    color: rgba(255,255,255,.65);
+
+    text-decoration: none;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    letter-spacing: .18em;
+
+    transition:
+        color .3s ease;
+
+}
+
+
+.desktop-nav a::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -8px;
+
+    width: 0;
+    height: 1px;
+
+    background: #ff6500;
+
+    transition:
+        width .3s ease;
+
+}
+
+
+.desktop-nav a:hover {
+
+    color: #ffffff;
+
+}
+
+
+.desktop-nav a:hover::after,
+.desktop-nav a.active::after {
+
+    width: 100%;
+
+}
+
+
+.desktop-nav a.active {
+
+    color: #ff6500;
+
+}
+
+
+/* =========================================================
+   MOBILE MENU BUTTON
+========================================================= */
+
+.menu-button {
+
+    width: 50px;
+    height: 50px;
+
+    border: 1px solid rgba(255,255,255,.18);
+
+    background: rgba(0,0,0,.25);
+
+    border-radius: 50%;
+
+    display: none;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+}
+
+
+.menu-button:hover {
+
+    border-color: #ff6500;
+
+    transform: rotate(8deg);
+
+}
+
+
+.menu-button span {
+
+    width: 17px;
+    height: 1px;
+
+    background: white;
+
+    transition: .3s;
+
+}
+
+
+/* =========================================================
+   MENU
+========================================================= */
+
+.menu {
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 80% 30%,
+            rgba(255,101,0,.12),
+            transparent 35%
+        ),
+        #070707;
+
+    z-index: 200;
+
+    padding: 35px 5vw;
+
+    transform: translateY(-105%);
+
+    transition:
+        transform .7s cubic-bezier(.16,1,.3,1);
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+.menu.open {
+
+    transform: translateY(0);
+
+}
+
+
+.menu-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    font-size: 10px;
+
+    letter-spacing: .2em;
+
+    opacity: .65;
+
+}
+
+
+.menu-close {
+
+    border: 0;
+
+    background: none;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 11px;
+
+    letter-spacing: .15em;
+
+}
+
+
+.menu-links {
+
+    flex: 1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    max-width: 900px;
+
+    width: 100%;
+
+    margin: auto;
+
+}
+
+
+.menu-links a {
+
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: 60px 1fr 30px;
+
+    align-items: center;
+
+    padding: 22px 0;
+
+    border-bottom:
+        1px solid rgba(255,255,255,.1);
+
+    font-family: "Space Grotesk";
+
+    font-size:
+        clamp(32px, 6vw, 70px);
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    color: white;
+
+    transition: .35s;
+
+}
+
+
+.menu-links a span {
+
+    font-size: 11px;
+
+    opacity: .4;
+
+}
+
+
+.menu-links a b {
+
+    font-size: 22px;
+
+    color: #ff6500;
+
+}
+
+
+.menu-links a:hover,
+.menu-links a.active {
+
+    color: #ff6500;
+
+    padding-left: 18px;
+
+}
+
+
+.menu-bottom {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    font-size: 9px;
+
+    letter-spacing: .18em;
+
+    opacity: .45;
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .header {
+
+        padding:
+            20px 5vw;
+
+    }
+
+
+    /* Hide desktop navigation */
+
+    .desktop-nav {
+
+        display: none;
+
+    }
+
+
+    /* Show hamburger */
+
+    .menu-button {
+
+        display: flex;
+
+    }
+
+}
+
+
+/* =========================================================
+   DESKTOP
+========================================================= */
+
+@media (min-width: 801px) {
+
+    /* Hide mobile fullscreen menu */
+
+    .menu {
+
+        display: none;
+
+    }
+
+}
+
+
+/* =========================================================
+   SMALL PHONES
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .brand-symbol {
+
+        width: 40px;
+        height: 40px;
+
+    }
+
+
+    .brand-ring {
+
+        width: 43px;
+        height: 15px;
+
+    }
+
+
+    .brand-letter {
+
+        font-size: 21px;
+
+    }
+
+
+    .brand-text strong {
+
+        font-size: 14px;
+
+    }
+
+
+    .brand-text small {
+
+        font-size: 6px;
+
+    }
+
+
+    .menu-button {
+
+        width: 46px;
+        height: 46px;
+
+    }
+
+
+    .menu {
+
+        padding:
+            25px 6vw;
+
+    }
+
+
+    .menu-links a {
+
+        grid-template-columns:
+            35px 1fr 25px;
+
+        padding: 18px 0;
+
+        font-size:
+            clamp(30px, 10vw, 48px);
+
+    }
+
+}
+
+/* =========================================================
+   MENU
+========================================================= */
+
+.menu {
+    position: fixed;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 80% 30%,
+            rgba(255,101,0,.12),
+            transparent 35%
+        ),
+        #070707;
+
+    z-index: 200;
+
+    padding: 35px 5vw;
+
+    transform: translateY(-105%);
+
+    transition:
+        transform .7s cubic-bezier(.16,1,.3,1);
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+.menu.open {
+    transform: translateY(0);
+}
+
+
+.menu-top {
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 10px;
+    letter-spacing: .2em;
+
+    opacity: .65;
+}
+
+
+.menu-close {
+    border: 0;
+    background: none;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 11px;
+    letter-spacing: .15em;
+}
+
+
+.menu-links {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+
+    max-width: 900px;
+    width: 100%;
+
+    margin: auto;
+}
+
+
+.menu-links a {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: 60px 1fr 30px;
+
+    align-items: center;
+
+    padding: 22px 0;
+
+    border-bottom: 1px solid rgba(255,255,255,.1);
+
+    font-family: "Space Grotesk";
+
+    font-size: clamp(32px, 6vw, 70px);
+
+    font-weight: 600;
+
+    transition: .35s;
+}
+
+
+.menu-links a span {
+    font-size: 11px;
+    opacity: .4;
+}
+
+
+.menu-links a b {
+    font-size: 22px;
+
+    color: #ff6500;
+}
+
+
+.menu-links a:hover,
+.menu-links a.active {
+    color: #ff6500;
+
+    padding-left: 18px;
+}
+
+
+.menu-bottom {
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 9px;
+    letter-spacing: .18em;
+
+    opacity: .45;
+}
+
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.work-hero {
+    min-height: 100vh;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    padding: 150px 8vw 80px;
+
+    overflow: hidden;
+}
+
+
+.hero-content {
+    max-width: 900px;
+
+    position: relative;
+    z-index: 2;
+}
+
+
+.section-tag {
+    color: #ff6500;
+
+    font-size: 10px;
+
+    letter-spacing: .25em;
+
+    font-weight: 600;
+}
+
+
+.work-hero h1 {
+    margin-top: 25px;
+
+    font-family: "Space Grotesk";
+
+    font-size: clamp(55px, 9vw, 140px);
+
+    line-height: .9;
+
+    letter-spacing: -.06em;
+
+    max-width: 1000px;
+}
+
+
+.work-hero h1 span {
+    display: block;
+
+    color: #ff6500;
+}
+
+
+.work-hero p {
+    max-width: 550px;
+
+    margin-top: 35px;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    color: rgba(255,255,255,.62);
+}
+
+
+.hero-meta {
+    display: flex;
+
+    gap: 35px;
+
+    margin-top: 35px;
+
+    font-size: 9px;
+
+    letter-spacing: .18em;
+
+    color: rgba(255,255,255,.45);
+}
+
+
+.hero-meta span:first-child {
+    color: #ff6500;
+}
+
+
+.hero-orbit {
+    position: absolute;
+
+    right: 5vw;
+    top: 50%;
+
+    width: 450px;
+    height: 450px;
+
+    transform: translateY(-50%);
+
+    opacity: .55;
+}
+
+
+.orbit-ring {
+    position: absolute;
+
+    inset: 0;
+
+    border: 1px solid rgba(255,101,0,.25);
+
+    border-radius: 50%;
+}
+
+
+.ring-one {
+    transform: rotate(20deg) scaleY(.35);
+    animation: spin 18s linear infinite;
+}
+
+
+.ring-two {
+    transform: rotate(-35deg) scaleY(.5);
+    animation: spinReverse 25s linear infinite;
+}
+
+
+.ring-three {
+    transform: rotate(65deg) scaleY(.7);
+    animation: spin 35s linear infinite;
+}
+
+
+.orbit-core {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%,-50%);
+
+    width: 80px;
+    height: 80px;
+
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    color: #ff6500;
+
+    background: rgba(255,101,0,.05);
+
+    box-shadow:
+        0 0 80px rgba(255,101,0,.2);
+
+    font-size: 24px;
+}
+
+
+@keyframes spin {
+
+    to {
+        transform:
+            rotate(380deg)
+            scaleY(.35);
+    }
+
+}
+
+
+@keyframes spinReverse {
+
+    to {
+        transform:
+            rotate(-395deg)
+            scaleY(.5);
+    }
+
+}
+
+
+.scroll-indicator {
+    position: absolute;
+
+    bottom: 35px;
+    left: 8vw;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    font-size: 9px;
+
+    letter-spacing: .2em;
+
+    opacity: .45;
+}
+
+
+.scroll-indicator b {
+    color: #ff6500;
+}
+
+
+
+/* =========================================================
+   INTRO
+========================================================= */
+
+.work-intro {
+    padding: 160px 8vw;
+
+    border-top: 1px solid rgba(255,255,255,.08);
+}
+
+
+.intro-layout {
+    display: grid;
+
+    grid-template-columns: 1.5fr .8fr;
+
+    gap: 10vw;
+
+    margin-top: 50px;
+
+    align-items: end;
+}
+
+
+.intro-layout h2 {
+    font-family: "Space Grotesk";
+
+    font-size: clamp(55px, 8vw, 110px);
+
+    line-height: .9;
+
+    letter-spacing: -.06em;
+}
+
+
+.intro-layout h2 span {
+    color: #ff6500;
+}
+
+
+.intro-layout p {
+    color: rgba(255,255,255,.55);
+
+    line-height: 1.9;
+
+    font-size: 15px;
+}
+
+
+
+/* =========================================================
+   PROJECT
+========================================================= */
+
+.project-section {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+        60px
+        minmax(400px, 1.15fr)
+        minmax(300px, .85fr);
+
+    gap: 5vw;
+
+    align-items: center;
+
+    padding: 100px 8vw;
+
+    border-top: 1px solid rgba(255,255,255,.08);
+}
+
+
+.project-section.reverse {
+    grid-template-columns:
+        60px
+        minmax(300px, .85fr)
+        minmax(400px, 1.15fr);
+}
+
+
+.project-section.reverse .project-image {
+    order: 3;
+}
+
+
+.project-section.reverse .project-info {
+    order: 2;
+}
+
+
+.project-number {
+    align-self: start;
+
+    padding-top: 10px;
+
+    color: #ff6500;
+
+    font-family: "Space Grotesk";
+
+    font-size: 13px;
+
+    letter-spacing: .1em;
+}
+
+
+.project-image {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 650 / 570;
+
+    overflow: hidden;
+
+    background: #0c0c0c;
+
+    border: 1px solid rgba(255,255,255,.1);
+
+    transition:
+        transform .6s cubic-bezier(.16,1,.3,1),
+        border-color .4s;
+}
+
+
+.project-image:hover {
+    transform:
+        perspective(1000px)
+        rotateX(2deg)
+        rotateY(-2deg)
+        translateY(-8px);
+
+    border-color: rgba(255,101,0,.5);
+}
+
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition: transform .8s cubic-bezier(.16,1,.3,1);
+}
+
+
+.project-image:hover img {
+    transform: scale(1.05);
+}
+
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(0,0,0,.75),
+            transparent 55%
+        );
+}
+
+
+.image-label {
+    position: absolute;
+
+    left: 25px;
+    bottom: 22px;
+
+    font-size: 9px;
+
+    letter-spacing: .18em;
+
+    color: #ff6500;
+}
+
+
+.image-corner {
+    position: absolute;
+
+    top: 20px;
+    right: 20px;
+
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(255,255,255,.25);
+
+    border-radius: 50%;
+
+    font-size: 15px;
+
+    transition: .3s;
+}
+
+
+.project-image:hover .image-corner {
+    background: #ff6500;
+    border-color: #ff6500;
+    color: #050505;
+}
+
+
+.project-info {
+    padding: 20px 0;
+}
+
+
+.project-category {
+    color: #ff6500;
+
+    font-size: 9px;
+
+    letter-spacing: .2em;
+}
+
+
+.project-heading h2 {
+    margin-top: 18px;
+
+    font-family: "Space Grotesk";
+
+    font-size: clamp(42px, 5vw, 76px);
+
+    line-height: .9;
+
+    letter-spacing: -.05em;
+}
+
+
+.project-heading h2 span {
+    display: block;
+
+    color: rgba(255,255,255,.35);
+}
+
+
+.project-info > p {
+    margin-top: 30px;
+
+    color: rgba(255,255,255,.55);
+
+    line-height: 1.8;
+
+    font-size: 14px;
+
+    max-width: 470px;
+}
+
+
+.tech-list {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 25px;
+}
+
+
+.tech-list span {
+    padding: 8px 11px;
+
+    border: 1px solid rgba(255,255,255,.12);
+
+    font-size: 8px;
+
+    letter-spacing: .1em;
+
+    color: rgba(255,255,255,.5);
+}
+
+
+.visit-button {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 30px;
+
+    margin-top: 35px;
+
+    padding: 14px 20px;
+
+    border: 1px solid rgba(255,101,0,.6);
+
+    color: #ff6500;
+
+    font-size: 9px;
+
+    letter-spacing: .15em;
+
+    transition: .3s;
+}
+
+
+.visit-button span {
+    font-size: 15px;
+}
+
+
+.visit-button:hover {
+    background: #ff6500;
+
+    color: #050505;
+
+    border-color: #ff6500;
+}
+
+
+
+/* =========================================================
+   MORE WORK
+========================================================= */
+
+.more-work {
+    min-height: 80vh;
+
+    padding: 160px 8vw;
+
+    text-align: center;
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-top: 1px solid rgba(255,255,255,.08);
+}
+
+
+.more-work .section-tag {
+    position: relative;
+    z-index: 2;
+}
+
+
+.more-work h2 {
+    position: relative;
+    z-index: 2;
+
+    margin-top: 30px;
+
+    font-family: "Space Grotesk";
+
+    font-size: clamp(60px, 10vw, 150px);
+
+    line-height: .85;
+
+    letter-spacing: -.07em;
+}
+
+
+.more-work h2 span {
+    color: #ff6500;
+}
+
+
+.more-work p {
+    position: relative;
+    z-index: 2;
+
+    margin: 35px auto;
+
+    max-width: 500px;
+
+    color: rgba(255,255,255,.5);
+
+    line-height: 1.8;
+}
+
+
+.project-count {
+    position: relative;
+    z-index: 2;
+
+    display: inline-flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    margin-top: 20px;
+}
+
+
+.project-count strong {
+    font-family: "Space Grotesk";
+
+    font-size: 70px;
+
+    color: #ff6500;
+}
+
+
+.project-count span {
+    font-size: 9px;
+
+    letter-spacing: .25em;
+
+    opacity: .5;
+}
+
+
+.more-orbit {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 600px;
+    height: 600px;
+
+    transform: translate(-50%,-50%);
+
+    opacity: .3;
+}
+
+
+.more-orbit span {
+    position: absolute;
+
+    inset: 0;
+
+    border: 1px solid rgba(255,101,0,.3);
+
+    border-radius: 50%;
+}
+
+
+.more-orbit span:nth-child(1) {
+    transform: rotate(25deg) scaleY(.3);
+}
+
+
+.more-orbit span:nth-child(2) {
+    transform: rotate(-35deg) scaleY(.5);
+}
+
+
+.more-orbit span:nth-child(3) {
+    transform: rotate(70deg) scaleY(.7);
+}
+
+
+
+/* =========================================================
+   CTA
+========================================================= */
+
+.work-cta {
+    position: relative;
+
+    padding: 180px 8vw;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    border-top: 1px solid rgba(255,255,255,.08);
+}
+
+
+.cta-glow {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 500px;
+    height: 500px;
+
+    transform: translate(-50%,-50%);
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,101,0,.15),
+            transparent 70%
+        );
+
+    pointer-events: none;
+}
+
+
+.work-cta h2 {
+    position: relative;
+
+    margin-top: 30px;
+
+    font-family: "Space Grotesk";
+
+    font-size: clamp(60px, 10vw, 140px);
+
+    line-height: .85;
+
+    letter-spacing: -.07em;
+}
+
+
+.work-cta h2 span {
+    display: block;
+
+    color: #ff6500;
+}
+
+
+.work-cta p {
+    position: relative;
+
+    margin-top: 30px;
+
+    color: rgba(255,255,255,.55);
+}
+
+
+.cta-button {
+    position: relative;
+
+    display: inline-flex;
+
+    gap: 30px;
+
+    align-items: center;
+
+    margin-top: 40px;
+
+    padding: 17px 25px;
+
+    background: #ff6500;
+
+    color: #050505;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: .15em;
+
+    transition: .3s;
+}
+
+
+.cta-button:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 15px 50px rgba(255,101,0,.2);
+}
+
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+    padding: 35px 5vw;
+
+    border-top: 1px solid rgba(255,255,255,.08);
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr 1fr;
+
+    align-items: center;
+
+    font-size: 9px;
+
+    letter-spacing: .12em;
+
+    color: rgba(255,255,255,.4);
+}
+
+
+.footer-brand {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.footer-symbol {
+    position: relative;
+
+    width: 35px;
+    height: 35px;
+
+    display: grid;
+    place-items: center;
+
+    color: #ff6500;
+
+    font-family: "Space Grotesk";
+
+    font-size: 18px;
+}
+
+
+.footer-symbol:after {
+    content: "";
+
+    position: absolute;
+
+    inset: 4px;
+
+    border: 1px solid #ff6500;
+
+    border-radius: 50%;
+
+    transform: scaleY(.4) rotate(-20deg);
+}
+
+
+.footer-symbol i {
+    position: absolute;
+
+    right: -2px;
+    top: 0;
+
+    font-style: normal;
+
+    font-size: 7px;
+}
+
+
+.footer-brand div:last-child {
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+.footer-brand strong {
+    font-family: "Space Grotesk";
+
+    font-size: 13px;
+
+    color: white;
+
+    letter-spacing: .12em;
+}
+
+
+.footer-brand small {
+    font-size: 6px;
+
+    letter-spacing: .2em;
+}
+
+
+footer p {
+    text-align: center;
+
+    color: #ff6500;
+
+    font-size: 9px;
+}
+
+
+footer > span {
+    text-align: right;
+}
+
+
+
+/* =========================================================
+   REVEAL
+========================================================= */
+
+.reveal {
+    opacity: 0;
+
+    transform: translateY(60px);
+
+    transition:
+        opacity 1s cubic-bezier(.16,1,.3,1),
+        transform 1s cubic-bezier(.16,1,.3,1);
+}
+
+
+.reveal.visible {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .hero-orbit {
+        width: 350px;
+        height: 350px;
+
+        right: -100px;
+
+        opacity: .25;
+    }
+
+
+    .project-section,
+    .project-section.reverse {
+
+        grid-template-columns:
+            40px
+            1fr;
+
+    }
+
+
+    .project-section .project-image,
+    .project-section.reverse .project-image {
+
+        order: 2;
+    }
+
+
+    .project-section .project-info,
+    .project-section.reverse .project-info {
+
+        order: 3;
+    }
+
+
+    .project-number {
+        order: 1;
+    }
+
+}
+
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .header {
+        padding: 20px 5vw;
+    }
+
+
+    .brand-text small {
+        font-size: 6px;
+    }
+
+
+    .menu-button {
+        width: 44px;
+        height: 44px;
+    }
+
+
+    .menu {
+        padding: 25px 6vw;
+    }
+
+
+    .menu-links a {
+        grid-template-columns: 35px 1fr 20px;
+
+        font-size: 35px;
+
+        padding: 18px 0;
+    }
+
+
+    .menu-bottom {
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+
+    .work-hero {
+        min-height: 100svh;
+
+        padding:
+            130px
+            6vw
+            80px;
+    }
+
+
+    .work-hero h1 {
+        font-size: clamp(50px, 16vw, 90px);
+    }
+
+
+    .work-hero p {
+        font-size: 13px;
+    }
+
+
+    .hero-orbit {
+        width: 280px;
+        height: 280px;
+
+        right: -130px;
+        top: 60%;
+
+        opacity: .2;
+    }
+
+
+    .hero-meta {
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+
+    .scroll-indicator {
+        left: 6vw;
+    }
+
+
+    .work-intro {
+        padding:
+            110px
+            6vw;
+    }
+
+
+    .intro-layout {
+        display: block;
+
+        margin-top: 35px;
+    }
+
+
+    .intro-layout h2 {
+        font-size: 60px;
+    }
+
+
+    .intro-layout p {
+        margin-top: 40px;
+    }
+
+
+    .project-section,
+    .project-section.reverse {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 30px;
+
+        padding:
+            80px
+            6vw;
+
+        align-items: stretch;
+
+    }
+
+
+    .project-number {
+        order: 1;
+
+        padding: 0;
+    }
+
+
+    .project-section .project-image,
+    .project-section.reverse .project-image {
+
+        order: 2;
+
+        width: 100%;
+
+    }
+
+
+    .project-section .project-info,
+    .project-section.reverse .project-info {
+
+        order: 3;
+
+    }
+
+
+    .project-heading h2 {
+        font-size: 50px;
+    }
+
+
+    .project-info > p {
+        font-size: 13px;
+    }
+
+
+    .more-work {
+        padding:
+            120px
+            6vw;
+    }
+
+
+    .more-work h2 {
+        font-size: 70px;
+    }
+
+
+    .more-orbit {
+        width: 400px;
+        height: 400px;
+    }
+
+
+    .work-cta {
+        padding:
+            130px
+            6vw;
+    }
+
+
+    .work-cta h2 {
+        font-size: 70px;
+    }
+
+
+    footer {
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 20px;
+
+        text-align: center;
+    }
+
+
+    footer > span,
+    footer p {
+        text-align: center;
+    }
+
+}
+
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: .01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        scroll-behavior: auto !important;
+
+        transition-duration: .01ms !important;
+
+    }
+
+}

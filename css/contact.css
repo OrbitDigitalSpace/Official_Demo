@@ -1,0 +1,1187 @@
+/* =========================================================
+   ORBIT DIGITAL SPACE
+   CONTACT PAGE
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    background: #050505;
+    color: #ffffff;
+
+    font-family: "Inter", sans-serif;
+
+    overflow-x: hidden;
+}
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+button {
+    font-family: inherit;
+}
+
+
+
+/* =========================================================
+   SPACE BACKGROUND
+========================================================= */
+
+.space-background {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: -5;
+
+    overflow: hidden;
+}
+
+
+.space-background video {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    opacity: .42;
+
+    filter:
+        brightness(.55)
+        saturate(1.1);
+}
+
+
+.space-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: -4;
+
+    background:
+        radial-gradient(
+            circle at 70% 35%,
+            rgba(255,101,0,.12),
+            transparent 32%
+        ),
+        linear-gradient(
+            rgba(0,0,0,.25),
+            rgba(0,0,0,.8)
+        );
+}
+
+
+#spaceCanvas {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    z-index: -3;
+}
+
+
+.cursor-glow {
+    position: fixed;
+
+    width: 220px;
+    height: 220px;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,101,0,.09),
+            transparent 70%
+        );
+
+    transform: translate(-50%, -50%);
+}
+
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.header {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    padding: 28px 5vw;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    z-index: 100;
+
+}
+
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+}
+
+
+.brand-symbol {
+
+    position: relative;
+
+    width: 45px;
+    height: 45px;
+
+    display: grid;
+
+    place-items: center;
+
+}
+
+
+.brand-letter {
+
+    font-family:
+        "Space Grotesk";
+
+    font-size: 24px;
+
+    font-weight: 700;
+
+    color: #ff6500;
+
+    z-index: 2;
+
+}
+
+
+.brand-ring {
+
+    position: absolute;
+
+    width: 48px;
+    height: 17px;
+
+    border:
+        1px solid #ff6500;
+
+    border-radius: 50%;
+
+    transform: rotate(-25deg);
+
+}
+
+
+.brand-star {
+
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    color: #ff6500;
+
+    font-size: 10px;
+
+}
+
+
+.brand-text {
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+.brand-text strong {
+
+    font-family:
+        "Space Grotesk";
+
+    font-size: 16px;
+
+    letter-spacing: .12em;
+
+}
+
+
+.brand-text small {
+
+    font-size: 7px;
+
+    letter-spacing: .22em;
+
+    opacity: .55;
+
+}
+
+
+
+/* =========================================================
+   DESKTOP NAV
+========================================================= */
+
+.desktop-nav {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 34px;
+
+}
+
+
+.desktop-nav a {
+
+    font-size: 10px;
+
+    letter-spacing: .16em;
+
+    opacity: .55;
+
+    transition: .3s;
+
+}
+
+
+.desktop-nav a:hover,
+.desktop-nav a.active {
+
+    color: #ff6500;
+
+    opacity: 1;
+
+}
+
+
+
+/* =========================================================
+   MOBILE MENU BUTTON
+========================================================= */
+
+.menu-button {
+
+    display: none;
+
+    width: 50px;
+    height: 50px;
+
+    border:
+        1px solid rgba(255,255,255,.18);
+
+    background:
+        rgba(0,0,0,.25);
+
+    border-radius: 50%;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 5px;
+
+    cursor: pointer;
+
+}
+
+
+.menu-button span {
+
+    width: 17px;
+    height: 1px;
+
+    background: white;
+
+}
+
+
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+.menu {
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 80% 30%,
+            rgba(255,101,0,.12),
+            transparent 35%
+        ),
+        #070707;
+
+    z-index: 200;
+
+    padding: 35px 5vw;
+
+    transform:
+        translateY(-105%);
+
+    transition:
+        transform .7s
+        cubic-bezier(.16,1,.3,1);
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+.menu.open {
+
+    transform:
+        translateY(0);
+
+}
+
+
+.menu-top {
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    font-size: 10px;
+
+    letter-spacing: .2em;
+
+    opacity: .65;
+
+}
+
+
+.menu-close {
+
+    border: 0;
+
+    background: none;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 11px;
+
+    letter-spacing: .15em;
+
+}
+
+
+.menu-links {
+
+    flex: 1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    max-width: 900px;
+
+    width: 100%;
+
+    margin: auto;
+
+}
+
+
+.menu-links a {
+
+    display: grid;
+
+    grid-template-columns:
+        60px 1fr 30px;
+
+    align-items: center;
+
+    padding: 22px 0;
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,.1);
+
+    font-family:
+        "Space Grotesk";
+
+    font-size:
+        clamp(32px, 6vw, 70px);
+
+    font-weight: 600;
+
+    transition: .35s;
+
+}
+
+
+.menu-links a span {
+
+    font-size: 11px;
+
+    opacity: .4;
+
+}
+
+
+.menu-links a b {
+
+    color: #ff6500;
+
+}
+
+
+.menu-links a:hover,
+.menu-links a.active {
+
+    color: #ff6500;
+
+    padding-left: 18px;
+
+}
+
+
+.menu-bottom {
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    font-size: 9px;
+
+    letter-spacing: .18em;
+
+    opacity: .45;
+
+}
+
+
+
+/* =========================================================
+   CONTACT HERO
+========================================================= */
+
+.contact-page {
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+.contact-hero {
+
+    min-height: 100vh;
+
+    padding:
+        170px 8vw
+        80px;
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+}
+
+
+.section-tag {
+
+    color: #ff6500;
+
+    font-size: 10px;
+
+    letter-spacing: .2em;
+
+    margin-bottom: 30px;
+
+}
+
+
+.contact-heading {
+
+    max-width: 850px;
+
+}
+
+
+.contact-heading h1 {
+
+    font-family:
+        "Space Grotesk";
+
+    font-size:
+        clamp(55px, 9vw, 125px);
+
+    line-height: .9;
+
+    letter-spacing:
+        -.055em;
+
+}
+
+
+.contact-heading h1 span {
+
+    display: block;
+
+    color: transparent;
+
+    -webkit-text-stroke:
+        1px rgba(255,255,255,.7);
+
+}
+
+
+.contact-heading p {
+
+    max-width: 530px;
+
+    margin-top: 45px;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    color: rgba(255,255,255,.6);
+
+}
+
+
+
+/* =========================================================
+   ORBIT DECORATION
+========================================================= */
+
+.contact-orbit {
+
+    position: absolute;
+
+    right: 10vw;
+    bottom: 13vh;
+
+    width: 220px;
+    height: 220px;
+
+    display: grid;
+
+    place-items: center;
+
+    opacity: .75;
+
+}
+
+
+.orbit-ring {
+
+    position: absolute;
+
+    border:
+        1px solid
+        rgba(255,101,0,.45);
+
+    border-radius: 50%;
+
+}
+
+
+.ring-one {
+
+    width: 220px;
+    height: 80px;
+
+    transform: rotate(-25deg);
+
+}
+
+
+.ring-two {
+
+    width: 170px;
+    height: 170px;
+
+    border-color:
+        rgba(255,255,255,.12);
+
+}
+
+
+.orbit-core {
+
+    width: 65px;
+    height: 65px;
+
+    border-radius: 50%;
+
+    display: grid;
+
+    place-items: center;
+
+    background: #ff6500;
+
+    color: #050505;
+
+    font-family:
+        "Space Grotesk";
+
+    font-size: 25px;
+
+    font-weight: 700;
+
+}
+
+
+.orbit-star {
+
+    position: absolute;
+
+    top: 15px;
+    right: 20px;
+
+    color: #ff6500;
+
+}
+
+
+
+/* =========================================================
+   CONTACT CARDS
+========================================================= */
+
+.contact-options {
+
+    padding:
+        80px 8vw
+        130px;
+
+    max-width: 1500px;
+
+    margin: auto;
+
+}
+
+
+.contact-card {
+
+    display: grid;
+
+    grid-template-columns:
+        80px 1fr 60px;
+
+    align-items: center;
+
+    gap: 30px;
+
+    padding: 35px 10px;
+
+    border-top:
+        1px solid
+        rgba(255,255,255,.12);
+
+    transition:
+        .4s
+        cubic-bezier(.16,1,.3,1);
+
+}
+
+
+.contact-card:last-child {
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,.12);
+
+}
+
+
+.contact-card:hover {
+
+    padding-left: 30px;
+
+    background:
+        rgba(255,101,0,.035);
+
+}
+
+
+.card-number {
+
+    font-size: 10px;
+
+    color: #ff6500;
+
+    letter-spacing: .1em;
+
+}
+
+
+.card-content small {
+
+    font-size: 9px;
+
+    letter-spacing: .2em;
+
+    opacity: .45;
+
+}
+
+
+.card-content h2 {
+
+    margin-top: 10px;
+
+    font-family:
+        "Space Grotesk";
+
+    font-size:
+        clamp(22px, 3vw, 40px);
+
+    font-weight: 500;
+
+}
+
+
+.card-content p {
+
+    margin-top: 8px;
+
+    font-size: 12px;
+
+    color:
+        rgba(255,255,255,.4);
+
+}
+
+
+.card-arrow {
+
+    width: 48px;
+    height: 48px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.2);
+
+    border-radius: 50%;
+
+    display: grid;
+
+    place-items: center;
+
+    color: #ff6500;
+
+    transition: .3s;
+
+}
+
+
+.contact-card:hover
+.card-arrow {
+
+    background: #ff6500;
+
+    color: #050505;
+
+    transform:
+        rotate(45deg);
+
+}
+
+
+
+/* =========================================================
+   FINAL CTA
+========================================================= */
+
+.contact-final {
+
+    text-align: center;
+
+    padding:
+        150px 20px
+        180px;
+
+}
+
+
+.contact-final h2 {
+
+    font-family:
+        "Space Grotesk";
+
+    font-size:
+        clamp(55px, 10vw, 130px);
+
+    line-height: .9;
+
+    letter-spacing:
+        -.05em;
+
+}
+
+
+.contact-final h2 span {
+
+    color: #ff6500;
+
+}
+
+
+.contact-final p {
+
+    margin:
+        30px auto 40px;
+
+    color:
+        rgba(255,255,255,.5);
+
+}
+
+
+.main-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 17px 28px;
+
+    background: #ff6500;
+
+    color: #050505;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: .1em;
+
+    transition: .3s;
+
+}
+
+
+.main-button:hover {
+
+    transform:
+        translateY(-5px);
+
+    box-shadow:
+        0 15px 50px
+        rgba(255,101,0,.2);
+
+}
+
+
+.main-button span {
+
+    font-size: 18px;
+
+}
+
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+
+    padding:
+        35px 5vw;
+
+    border-top:
+        1px solid
+        rgba(255,255,255,.1);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content:
+        space-between;
+
+    gap: 20px;
+
+    font-size: 9px;
+
+    letter-spacing: .12em;
+
+    opacity: .5;
+
+}
+
+
+.footer-brand {
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+.footer-brand strong {
+
+    font-family:
+        "Space Grotesk";
+
+    font-size: 15px;
+
+    color: white;
+
+}
+
+
+.footer-brand small {
+
+    font-size: 6px;
+
+    letter-spacing: .2em;
+
+}
+
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 800px) {
+
+
+    .header {
+
+        padding:
+            20px 5vw;
+
+    }
+
+
+    .desktop-nav {
+
+        display: none;
+
+    }
+
+
+    .menu-button {
+
+        display: flex;
+
+    }
+
+
+    .contact-hero {
+
+        min-height: 100svh;
+
+        padding:
+            130px 7vw
+            70px;
+
+    }
+
+
+    .contact-heading h1 {
+
+        font-size:
+            clamp(48px, 15vw, 80px);
+
+    }
+
+
+    .contact-heading p {
+
+        font-size: 13px;
+
+        margin-top: 30px;
+
+    }
+
+
+    .contact-orbit {
+
+        position: relative;
+
+        right: auto;
+        bottom: auto;
+
+        width: 140px;
+        height: 140px;
+
+        margin:
+            70px auto 0;
+
+    }
+
+
+    .ring-one {
+
+        width: 145px;
+        height: 55px;
+
+    }
+
+
+    .ring-two {
+
+        width: 110px;
+        height: 110px;
+
+    }
+
+
+    .orbit-core {
+
+        width: 48px;
+        height: 48px;
+
+        font-size: 18px;
+
+    }
+
+
+    .contact-options {
+
+        padding:
+            50px 6vw
+            100px;
+
+    }
+
+
+    .contact-card {
+
+        grid-template-columns:
+            35px 1fr 40px;
+
+        gap: 12px;
+
+        padding:
+            28px 0;
+
+    }
+
+
+    .contact-card:hover {
+
+        padding-left: 8px;
+
+    }
+
+
+    .card-content h2 {
+
+        font-size: 19px;
+
+        word-break: break-word;
+
+    }
+
+
+    .card-content p {
+
+        font-size: 10px;
+
+    }
+
+
+    .card-arrow {
+
+        width: 36px;
+        height: 36px;
+
+    }
+
+
+    .contact-final {
+
+        padding:
+            100px 20px
+            130px;
+
+    }
+
+
+    .contact-final h2 {
+
+        font-size:
+            clamp(50px, 15vw, 80px);
+
+    }
+
+
+    .footer {
+
+        flex-direction: column;
+
+        text-align: center;
+
+        padding: 35px 20px;
+
+    }
+
+
+    .menu-bottom {
+
+        flex-direction: column;
+
+        gap: 10px;
+
+    }
+
+}

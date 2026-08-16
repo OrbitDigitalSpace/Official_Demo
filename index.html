@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Orbit Digital Space — Building digital experiences across web, apps, games and beyond.">
+
+    <meta name="theme-color" content="#050505">
+
+    <title>Orbit Digital Space — Build Beyond Limits.</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         BACKGROUND VIDEO
+    ========================================== -->
+
+    <div class="space-bg">
+
+        <video
+            id="spaceVideo"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto">
+
+            <source
+                src="assets/space.mp4"
+                type="video/mp4">
+
+        </video>
+
+        <div class="video-dark"></div>
+        <div class="video-orange"></div>
+
+    </div>
+
+
+    <!-- =========================================
+         PARTICLE CANVAS
+    ========================================== -->
+
+    <canvas id="starCanvas"></canvas>
+
+
+    <!-- =========================================
+         CURSOR GLOW
+    ========================================== -->
+
+    <div class="cursor-glow"></div>
+
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <header class="site-header">
+
+        <a href="index.html"
+            class="brand"
+            aria-label="Orbit Digital Space home">
+
+
+            <div class="brand-symbol">
+
+                <span class="brand-orbit"></span>
+
+                <span class="brand-core">
+                    O
+                </span>
+
+                <span class="brand-star">
+                    ✦
+                </span>
+
+            </div>
+
+
+            <div class="brand-text">
+
+                <strong>
+                    ORBIT
+                </strong>
+
+                <small>
+                    DIGITAL SPACE
+                </small>
+
+            </div>
+
+        </a>
+
+
+        <!-- DESKTOP NAV -->
+
+        <nav class="desktop-nav">
+
+            <a href="index.html"
+                class="active">
+                HOME
+            </a>
+
+
+            <a href="about.html">
+                ABOUT
+            </a>
+
+            <a href="work.html">
+                WORK
+            </a>
+
+            <a href="process.html">
+                PROCESS
+            </a>
+
+            <a href="pricing.html">
+                PRICING
+            </a>
+
+            <a href="contact.html">
+                CONTACT
+            </a>
+
+        </nav>
+
+
+        <!-- MOBILE MENU BUTTON -->
+
+        <button
+            class="menu-button"
+            id="menuButton"
+            aria-label="Open navigation"
+            aria-expanded="false">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </header>
+
+
+
+    <!-- =========================================
+         MOBILE MENU
+    ========================================== -->
+
+    <div
+        class="mobile-menu"
+        id="mobileMenu">
+
+
+        <div class="mobile-menu-top">
+
+            <span>
+                ORBIT / NAVIGATION
+            </span>
+
+            <button
+                id="menuClose"
+                aria-label="Close navigation">
+
+                CLOSE ×
+
+            </button>
+
+        </div>
+
+
+        <nav class="mobile-nav">
+
+            <a href="index.html">
+
+                <span>01</span>
+                HOME
+                <b>↗</b>
+
+            </a>
+
+            
+            <a href="about.html">
+
+                <span>02</span>
+                ABOUT
+                <b>↗</b>
+
+            </a>
+
+
+
+            <a href="work.html">
+
+                <span>03</span>
+                WORK
+                <b>↗</b>
+
+            </a>
+
+        
+
+
+
+            <a href="process.html">
+
+                <span>04</span>
+                PROCESS
+                <b>↗</b>
+
+            </a>
+
+
+            <a href="pricing.html">
+
+                <span>05</span>
+                PRICING
+                <b>↗</b>
+
+            </a>
+
+
+            <a href="contact.html">
+
+                <span>06</span>
+                CONTACT
+                <b>↗</b>
+
+            </a>
+
+        </nav>
+
+
+        <div class="mobile-menu-bottom">
+
+            <span>
+                BUILD BEYOND LIMITS.
+            </span>
+
+            <span>
+                INDIA ✦ 2026
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         HERO
+    ========================================== -->
+
+    <main>
+
+        <section class="hero">
+
+
+            <!-- ORBIT VISUAL -->
+
+            <div class="orbit-system"
+                id="orbitSystem">
+
+                <div class="orbit-ring ring-one"></div>
+
+                <div class="orbit-ring ring-two"></div>
+
+                <div class="orbit-ring ring-three"></div>
+
+                <div class="orbit-glow"></div>
+
+                <div class="orbit-dot"></div>
+
+            </div>
+
+
+            <!-- HERO CONTENT -->
+
+            <div class="hero-content">
+
+
+                <div class="hero-label">
+
+                    <span class="label-line"></span>
+
+                    <span>
+                        DIGITAL STUDIO / 2026
+                    </span>
+
+                </div>
+
+
+                <h1>
+
+                    <span class="line">
+                        BUILD
+                    </span>
+
+                    <span class="line outline">
+                        BEYOND
+                    </span>
+
+                    <span class="line orange">
+                        LIMITS<span>.</span>
+                    </span>
+
+                </h1>
+
+
+                <p class="hero-description">
+
+                    Orbit Digital Space creates
+                    websites, apps, games and
+                    digital experiences designed
+                    to move ideas forward.
+
+                </p>
+
+
+                <div class="hero-actions">
+
+                    <a
+                        href="work.html"
+                        class="button primary">
+
+                        <span>
+                            EXPLORE OUR WORK
+                        </span>
+
+                        <b>↗</b>
+
+                    </a>
+
+
+                    <a
+                        href="contact.html"
+                        class="button secondary">
+
+                        START A PROJECT
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- HERO META -->
+
+            <div class="hero-meta">
+
+
+                <div class="meta-item">
+
+                    <span>
+                        01
+                    </span>
+
+                    <p>
+                        FROM IDEA
+                        <br>
+                        TO DIGITAL WORLD
+                    </p>
+
+                </div>
+
+
+                <div class="meta-item">
+
+                    <span>
+                        02
+                    </span>
+
+                    <p>
+                        WEB / APP
+                        <br>
+                        GAME / BEYOND
+                    </p>
+
+                </div>
+
+
+                <div class="meta-item location">
+
+                    <span>
+                        BASED IN
+                    </span>
+
+                    <p>
+                        INDIA
+                        <br>
+                        WORLDWIDE
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- SCROLL -->
+
+            <div class="scroll-indicator">
+
+                <span>
+                    SCROLL TO EXPLORE
+                </span>
+
+                <div class="scroll-line">
+                    <i></i>
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================
+             INTRO PREVIEW
+        ====================================== -->
+
+        <section class="home-intro">
+
+            <div class="section-tag">
+                01 / THE ORBIT
+            </div>
+
+
+            <div class="intro-grid">
+
+                <h2>
+
+                    IDEAS DON'T
+                    <span>STAY STILL.</span>
+
+                </h2>
+
+
+                <div>
+
+                    <p>
+
+                        From a simple website to
+                        a complete digital product,
+                        Orbit brings design,
+                        technology and imagination
+                        into one space.
+
+                    </p>
+
+
+                    <a href="process.html">
+
+                        DISCOVER OUR PROCESS
+                        <span>↗</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             SERVICES PREVIEW
+        ====================================== -->
+
+        <section class="services-preview">
+
+            <div class="section-tag">
+                02 / WHAT WE BUILD
+            </div>
+
+
+            <div class="service-list">
+
+                <div class="service-row">
+
+                    <span>01</span>
+
+                    <h3>
+                        WEB
+                    </h3>
+
+                    <p>
+                        Websites & Web Apps
+                    </p>
+
+                    <b>↗</b>
+
+                </div>
+
+
+                <div class="service-row">
+
+                    <span>02</span>
+
+                    <h3>
+                        APPS
+                    </h3>
+
+                    <p>
+                        Mobile & Digital Products
+                    </p>
+
+                    <b>↗</b>
+
+                </div>
+
+
+                <div class="service-row">
+
+                    <span>03</span>
+
+                    <h3>
+                        GAMES
+                    </h3>
+
+                    <p>
+                        Interactive Experiences
+                    </p>
+
+                    <b>↗</b>
+
+                </div>
+
+
+                <div class="service-row">
+
+                    <span>04</span>
+
+                    <h3>
+                        BEYOND
+                    </h3>
+
+                    <p>
+                        Ideas We Haven't Built Yet
+                    </p>
+
+                    <b>↗</b>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="site-footer">
+
+        <div>
+
+            <strong>
+                ORBIT
+            </strong>
+
+            <span>
+                DIGITAL SPACE
+            </span>
+
+        </div>
+
+
+        <p>
+            BUILD BEYOND LIMITS.
+        </p>
+
+
+        <span>
+            © 2026 ORBIT DIGITAL SPACE
+        </span>
+
+    </footer>
+
+
+
+    <!-- JS -->
+
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
